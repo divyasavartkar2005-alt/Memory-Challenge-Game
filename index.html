@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CS Memory Match Competition</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- WELCOME SCREEN -->
+
+<section id="welcomeScreen" class="screen">
+    <div class="welcome-box">
+
+        <div class="logo">💻</div>
+
+        <h1>MEMORY CHALLENGE WITH ICONS</h1>
+        <h2>Two Students Competition</h2>
+        <p>Test Your Programming Skills!</p>
+
+        <div class="input-group">
+            <label>Group Name</label>
+            <input type="text" id="groupName"
+                   placeholder="Enter Group Name">
+        </div>
+
+        <div class="input-group">
+            <label>Student Name</label>
+            <input type="text" id="studentName"
+                   placeholder="Enter Student Name">
+        </div>
+
+        <h3 id="matchLabel">MATCH 1 - STUDENT 1</h3>
+
+        <button onclick="startGame()">
+            START GAME 🚀
+        </button>
+
+        <p>Learn • Play • Match • Win</p>
+
+    </div>
+</section>
+
+
+<!-- GAME SCREEN -->
+
+<section id="gameScreen" class="screen hidden">
+
+    <div class="container">
+
+        <h1>💻 CS MEMORY MATCH</h1>
+
+        <h2 id="levelTitle">LEVEL 1 - EASY</h2>
+
+        <div class="player-info">
+            <p id="matchDisplay"></p>
+            <p id="groupDisplay"></p>
+            <p id="studentDisplay"></p>
+        </div>
+
+        <div class="info">
+
+            <div>
+                <span>Level</span>
+                <strong id="levelNumber">1</strong>/3
+            </div>
+
+            <div>
+                <span>Attempts</span>
+                <strong id="attempts">0</strong>
+            </div>
+
+            <div>
+                <span>Matches</span>
+                <strong id="matches">0</strong>
+            </div>
+
+        </div>
+
+        <div class="game-board" id="gameBoard"></div>
+
+        <h2 id="message"></h2>
+
+        <button id="nextButton"
+                class="hidden"
+                onclick="nextLevel()">
+            NEXT LEVEL →
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- STUDENT COMPLETED SCREEN -->
+
+<section id="completedScreen" class="screen hidden">
+
+    <div class="welcome-box">
+
+        <div class="trophy">🎉</div>
+
+        <h1>LEVELS COMPLETED!</h1>
+
+        <h2 id="completedStudent"></h2>
+
+        <p id="completedGroup"></p>
+
+        <div class="total-card">
+            <h2>Total Attempts</h2>
+            <h1 id="completedAttempts">0</h1>
+        </div>
+
+        <h3 id="waitingMessage"></h3>
+
+        <button onclick="nextStudent()">
+            NEXT STUDENT 👨‍🎓
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- WINNER DASHBOARD -->
+
+<section id="winnerScreen" class="screen hidden">
+
+    <div class="welcome-box winner-box">
+
+        <div class="trophy">🏆</div>
+
+        <h1>MATCH RESULT</h1>
+
+        <h2 id="winnerTitle"></h2>
+
+        <div id="matchResult"></div>
+
+        <button onclick="nextMatch()">
+            NEXT 2 STUDENTS ➡️
+        </button>
+
+        <button onclick="showFinalDashboard()">
+            FINAL DASHBOARD 📊
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- FINAL DASHBOARD -->
+
+<section id="dashboardScreen" class="screen hidden">
+
+    <div class="dashboard">
+
+        <h1>🏆 FINAL WINNERS DASHBOARD</h1>
+
+        <h2>CS MEMORY MATCH COMPETITION</h2>
+
+        <h2 class="success">
+            ALL MATCH WINNERS
+        </h2>
+
+        <div id="finalWinnerCards"></div>
+
+        <div class="total-card">
+            <h2>Total Matches Completed</h2>
+            <h1 id="totalMatches">0</h1>
+        </div>
+
+        <div class="group-dashboard">
+
+            <h2>📊 COMPLETE STUDENT RESULTS</h2>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Match</th>
+                            <th>Group</th>
+                            <th>Student</th>
+                            <th>Level 1</th>
+                            <th>Level 2</th>
+                            <th>Level 3</th>
+                            <th>Total</th>
+                            <th>Result</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="finalResults"></tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        <div class="dashboard-buttons">
+
+            <button onclick="continueFromDashboard()">
+                NEXT MATCH ➡️
+            </button>
+
+            <button onclick="resetCompetition()">
+                RESET ALL RESULTS 🔄
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
